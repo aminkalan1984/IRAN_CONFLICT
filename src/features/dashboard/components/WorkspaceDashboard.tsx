@@ -41,12 +41,12 @@ import { widgetComponents } from './widgets';
 import { useAppDispatch,useAppSelector } from '@/shared/state';
 
 const WIDGET_LINKS: Partial<Record<WidgetKey, { href: string; label: string; preserveDay?: boolean }>> = {
-  latest:      { href: '/dashboard/feed',        label: 'View All', preserveDay: true },
-  actors:      { href: '/dashboard/actors',      label: 'Dossiers', preserveDay: true },
-  signals:     { href: '/dashboard/signals',     label: 'All Signals' },
-  map:         { href: '/dashboard/map',         label: 'Full Map' },
-  predictions: { href: '/dashboard/predictions', label: 'All Markets' },
-  brief:       { href: '/dashboard/brief',       label: 'Full Brief', preserveDay: true },
+  latest:      { href: '/dashboard/feed',        label: 'مشاهده همه', preserveDay: true },
+  actors:      { href: '/dashboard/actors',      label: 'پرونده‌ها', preserveDay: true },
+  signals:     { href: '/dashboard/signals',     label: 'همه سیگنال‌ها' },
+  map:         { href: '/dashboard/map',         label: 'نقشه کامل' },
+  predictions: { href: '/dashboard/predictions', label: 'همه بازارها' },
+  brief:       { href: '/dashboard/brief',       label: 'خلاصه کامل', preserveDay: true },
 };
 
 export function WorkspaceDashboard() {
@@ -105,13 +105,13 @@ export function WorkspaceDashboard() {
           variant={editing ? 'outline' : 'ghost'}
           size="xs"
           onClick={() => dispatch(toggleEditing())}
-          className={`text-[length:var(--text-label)] font-semibold tracking-wide mono ${
+          className={`text-[length:var(--text-label)] font-semibold tracking-wide ${
             editing
               ? 'border-[var(--blue)] bg-[var(--blue-dim)] text-[var(--blue-l)]'
               : 'border-[var(--bd)] bg-[var(--bg-3)] text-[var(--t3)]'
           }`}
         >
-          {editing ? '✦ EDITING' : 'EDIT LAYOUT'}
+          {editing ? 'در حال ویرایش' : 'ویرایش چیدمان'}
         </Button>
 
         {/* preset selector */}
@@ -144,7 +144,7 @@ export function WorkspaceDashboard() {
             </Button>
           ))}
           {activePreset === 'custom' && (
-            <span className="text-[length:var(--text-caption)] text-[var(--t4)] ml-1 mono">CUSTOM</span>
+            <span className="text-[length:var(--text-caption)] text-[var(--t4)] mr-1">سفارشی</span>
           )}
         </div>
 
@@ -177,12 +177,12 @@ export function WorkspaceDashboard() {
                   defaultValue=""
                   onChange={() => {}}
                 >
-                  <option value="" disabled>widget</option>
+                  <option value="" disabled>ابزارک</option>
                   {availableWidgets.map(k => (
                     <option key={k} value={k}>{WIDGET_LABELS[k]}</option>
                   ))}
                 </select>
-                <span className="text-[length:var(--text-caption)] text-[var(--t4)]">→ col:</span>
+                <span className="text-[length:var(--text-caption)] text-[var(--t4)]">← ستون:</span>
                 {columns.map((col, ci) => (
                   <Button
                     key={col.id}
@@ -213,18 +213,18 @@ export function WorkspaceDashboard() {
                   }}
                 >
                   <Plus size={9} strokeWidth={2.5} />
-                  col
+                  ستون
                 </Button>
               </div>
             )}
-            <span className="text-[length:var(--text-caption)] text-[var(--t4)] mono ml-2">drag splitters to resize</span>
+            <span className="text-[length:var(--text-caption)] text-[var(--t4)] mr-2">برای تغییر اندازه بکشید</span>
             <Button
               variant="ghost"
               size="xs"
               onClick={() => dispatch(resetToPreset())}
-              className="ml-auto text-[length:var(--text-label)] border border-[var(--bd)] bg-[var(--bg-3)] text-[var(--t4)]"
+              className="mr-auto text-[length:var(--text-label)] border border-[var(--bd)] bg-[var(--bg-3)] text-[var(--t4)]"
             >
-              Reset
+              بازنشانی
             </Button>
           </>
         )}

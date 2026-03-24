@@ -40,20 +40,20 @@ export function BriefContent() {
         {/* Classification header */}
         <div className="text-center mb-8 pb-5 border-b-2 border-[var(--bd)]">
           <div className="mb-2">
-            <span className="mono text-[length:var(--text-caption)] font-bold tracking-[0.16em] text-[var(--t4)] uppercase">
-              UNCLASSIFIED // PHAROS ANALYTICAL
+            <span className="text-[length:var(--text-caption)] font-bold tracking-[0.04em] text-[var(--t4)]">
+              غیرمحرمانه // تحلیلی
             </span>
           </div>
-          <h1 className="mono text-[22px] font-bold text-[var(--t1)] tracking-[0.04em] mb-[6px]">
-            DAILY INTELLIGENCE BRIEF
+          <h1 className="text-[22px] font-bold text-[var(--t1)] tracking-[0.02em] mb-[6px]">
+            خلاصه اطلاعاتی روزانه
           </h1>
-          <h2 className="mono text-[length:var(--text-subhead)] font-bold text-[var(--danger)] tracking-[0.08em] mb-2.5">
-            OPERATION EPIC FURY / ROARING LION
+          <h2 className="text-[length:var(--text-subhead)] font-bold text-[var(--danger)] tracking-[0.04em] mb-2.5">
+            عملیات خشم حماسی / شیر غران
           </h2>
           <div className="flex justify-center gap-5 mb-4">
-            <span className="mono text-[length:var(--text-label)] text-[var(--t3)]">DATE: {currentDay}</span>
-            <span className="mono text-[length:var(--text-label)] text-[var(--t3)]">AS OF: 12:00 UTC</span>
-            <span className="mono text-[length:var(--text-label)] text-[var(--t3)]">DAY {dayIndex + 1} OF OPERATIONS</span>
+            <span className="text-[length:var(--text-label)] text-[var(--t3)]">تاریخ: {currentDay}</span>
+            <span className="text-[length:var(--text-label)] text-[var(--t3)]" dir="ltr">تا ساعت: 12:00 UTC</span>
+            <span className="text-[length:var(--text-label)] text-[var(--t3)]">روز {dayIndex + 1} عملیات</span>
           </div>
           <div className="flex justify-center">
             <DaySelector
@@ -75,11 +75,11 @@ export function BriefContent() {
           </div>
         </div>
 
-        <BriefSection number="1" title="EXECUTIVE SUMMARY">
+        <BriefSection number="۱" title="خلاصه اجرایی">
           <p className="leading-[1.8] text-[var(--t1)]">{snapshot.summary}</p>
         </BriefSection>
 
-        <BriefSection number="2" title={`KEY DEVELOPMENTS — ${dayLabel}`}>
+        <BriefSection number="۲" title={`تحولات کلیدی — ${dayLabel}`}>
           <div className="flex flex-col gap-[6px]">
             {snapshot.keyFacts.map((fact, i) => (
               <div key={i} className="flex gap-3 px-3 py-2 bg-[var(--bg-2)] border border-[var(--bd)] [border-left:3px_solid_var(--danger)]">
@@ -92,7 +92,7 @@ export function BriefContent() {
           </div>
         </BriefSection>
 
-        <BriefSection number="3" title="SITUATION BY ACTOR">
+        <BriefSection number="۳" title="وضعیت بر اساس بازیگر">
           <div className="flex flex-col gap-3">
             {majorActors.map(actor => {
               const actC = ACT_C[actor.activityLevel] ?? 'var(--t2)';
@@ -118,7 +118,7 @@ export function BriefContent() {
           </div>
         </BriefSection>
 
-        <BriefSection number="4" title="ECONOMIC IMPACT">
+        <BriefSection number="۴" title="تأثیر اقتصادی">
           <p className="leading-[1.8] text-[var(--t2)] mb-3">
             {snapshot.economicImpact.narrative}
           </p>
@@ -129,7 +129,7 @@ export function BriefContent() {
           </div>
         </BriefSection>
 
-        <BriefSection number="5" title="OUTLOOK">
+        <BriefSection number="۵" title="چشم‌انداز">
           <div className="flex flex-col gap-[10px]">
             {snapshot.scenarios.map((s, i) => (
               <ScenarioCard key={i} label={s.label} subtitle={s.subtitle} color={s.color} prob={s.prob} body={s.body} />
@@ -137,7 +137,7 @@ export function BriefContent() {
           </div>
         </BriefSection>
 
-        <BriefSection number="6" title="SOURCES">
+        <BriefSection number="۶" title="منابع">
           <div className="flex flex-col gap-1">
             {BRIEF_SOURCES.map((src, i) => (
               <div key={i} className="flex items-center gap-[10px] px-[10px] py-[6px] border border-[var(--bd)]">

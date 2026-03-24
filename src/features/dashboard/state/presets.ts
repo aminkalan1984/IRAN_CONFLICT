@@ -15,16 +15,16 @@ export const ALL_WIDGET_KEYS: WidgetKey[] = [
 ];
 
 export const WIDGET_LABELS: Record<WidgetKey, string> = {
-  situation:   'Situation Summary',
-  latest:      'Latest Events',
-  actors:      'Actor Positions',
-  signals:     'Field Signals',
-  map:         'Intel Map',
-  keyfacts:    'Key Facts',
-  casualties:  'Casualties',
-  commanders:  'Commanders',
-  predictions: 'Prediction Markets',
-  brief:       'Daily Brief',
+  situation:   'خلاصه وضعیت',
+  latest:      'آخرین رویدادها',
+  actors:      'موقعیت بازیگران',
+  signals:     'سیگنال‌های میدانی',
+  map:         'نقشه اطلاعاتی',
+  keyfacts:    'نکات کلیدی',
+  casualties:  'تلفات',
+  commanders:  'فرماندهان',
+  predictions: 'بازار پیش‌بینی',
+  brief:       'خلاصه روزانه',
 };
 
 // Presets
@@ -42,8 +42,8 @@ type PresetDefinition = {
 
 export const PRESETS: Record<PresetId, PresetDefinition> = {
   analyst: {
-    label: 'DEFAULT',
-    description: 'Map-first layout with live event stream',
+    label: 'پیش‌فرض',
+    description: 'چیدمان نقشه‌محور با جریان زنده رویدادها',
     columns: [
       { id: 'col-a', widgets: ['map'] },
       { id: 'col-b', widgets: ['latest'] },
@@ -51,8 +51,8 @@ export const PRESETS: Record<PresetId, PresetDefinition> = {
     columnSizes: { 'col-a': 70, 'col-b': 30 },
   },
   commander: {
-    label: 'PRESET 2',
-    description: 'Operational focus with map, casualties, and key leaders',
+    label: 'چیدمان ۲',
+    description: 'تمرکز عملیاتی با نقشه، تلفات و رهبران کلیدی',
     columns: [
       { id: 'col-a', widgets: ['map'] },
       { id: 'col-b', widgets: ['latest', 'casualties'] },
@@ -61,8 +61,8 @@ export const PRESETS: Record<PresetId, PresetDefinition> = {
     columnSizes: { 'col-a': 33.3, 'col-b': 33.3, 'col-c': 33.4 },
   },
   executive: {
-    label: 'PRESET 3',
-    description: 'High-level brief with predictions and key facts',
+    label: 'چیدمان ۳',
+    description: 'خلاصه سطح بالا با پیش‌بینی‌ها و نکات کلیدی',
     columns: [
       { id: 'col-a', widgets: ['brief'] },
       { id: 'col-b', widgets: ['predictions', 'keyfacts'] },

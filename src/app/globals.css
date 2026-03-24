@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
-   PHAROS — Blueprint / Palantir design system
+   سامانه رصد گذشته — طراحی سیستم
 ───────────────────────────────────────────── */
+
+/* Persian/Arabic font import */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme inline {
+  --font-sans: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+  --font-mono: 'Vazirmatn', 'SFMono-Regular', 'Menlo', monospace;
+}
 
 :root {
   --app-height: 100vh;
@@ -191,15 +199,17 @@ html[data-ui-scale="large"] {
   }
 
   body {
-    font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Vazirmatn', 'Tahoma', 'Arial', -apple-system, 'Segoe UI', system-ui, sans-serif;
     background: var(--bg-app);
     color: var(--t1);
     font-size: var(--text-body);
-    line-height: 1.5;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
     touch-action: manipulation;
+    direction: rtl;
+    text-align: right;
   }
 
   :focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
@@ -402,13 +412,40 @@ html[data-ui-scale="large"] {
     letter-spacing: 0.02em;
     color: var(--t3);
     border-bottom: 2px solid transparent;
-    border-right: 1px solid var(--bd);
+    border-left: 1px solid var(--bd);
     cursor: pointer;
     white-space: nowrap;
     transition: color .1s, background .1s;
   }
   .nav-item:hover           { color: var(--t1); background: var(--bg-3); }
   .nav-item.active          { color: var(--t1); background: var(--bg-3); border-bottom-color: var(--blue); }
+
+  /* RTL Support */
+  [dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
+  [dir="rtl"] .text-left { text-align: right; }
+  [dir="rtl"] .text-right { text-align: left; }
+  
+  /* RTL panel header */
+  [dir="rtl"] .panel-header {
+    flex-direction: row-reverse;
+  }
+  
+  /* RTL card footer */
+  [dir="rtl"] .card-footer {
+    flex-direction: row-reverse;
+  }
+  
+  /* RTL label adjustments */
+  [dir="rtl"] .label {
+    letter-spacing: 0.04em;
+  }
+  
+  /* RTL mono text */
+  [dir="rtl"] .mono {
+    direction: ltr;
+    unicode-bidi: embed;
+  }
 
   /* Table header */
   .tbl-hdr {

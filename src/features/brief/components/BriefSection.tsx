@@ -7,10 +7,10 @@ export function BriefSection({ number, title, children }: {
   return (
     <div className="mb-9">
       <div className="flex items-center gap-3 mb-4">
-        <span className="mono text-[length:var(--text-label)] font-bold text-[var(--blue)]">
+        <span className="text-[length:var(--text-label)] font-bold text-[var(--blue)]" dir="ltr">
           {number}.
         </span>
-        <h2 className="text-xs font-bold text-[var(--t1)] tracking-[0.10em] uppercase">
+        <h2 className="text-xs font-bold text-[var(--t1)] tracking-[0.04em]">
           {title}
         </h2>
         <Separator className="flex-1 bg-[var(--bd)]" />
@@ -53,8 +53,9 @@ export function ScenarioCard({ label, subtitle, color, prob, body }: {
         <span className="text-[length:var(--text-body-sm)] text-[var(--t2)] italic">{subtitle}</span>
         <Badge
           variant="outline"
-          className="mono ml-auto text-[length:var(--text-caption)] font-bold rounded-sm"
+          className="mr-auto text-[length:var(--text-caption)] font-bold rounded-sm"
           style={{ color, background: color + '20', borderColor: color + '50' }}
+          dir="ltr"
         >
           P={prob}
         </Badge>

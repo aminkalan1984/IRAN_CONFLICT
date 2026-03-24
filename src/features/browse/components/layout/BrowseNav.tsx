@@ -40,8 +40,8 @@ export function BrowseNav({ hamburgerSlot }: Props) {
         <div className="flex items-center gap-5">
           {hamburgerSlot}
           <Link href="/browse" className="no-underline">
-            <span className="text-[length:var(--text-subhead)] font-bold text-[var(--t1)] tracking-[0.12em]">
-              PHAROS
+            <span className="text-[length:var(--text-subhead)] font-bold text-[var(--t1)] tracking-[0.04em]">
+              سامانه رصد گذشته
             </span>
           </Link>
 
@@ -78,7 +78,7 @@ export function BrowseNav({ hamburgerSlot }: Props) {
                   : 'text-[var(--t3)] border-transparent hover:text-[var(--t1)]'
               }`}
             >
-              API
+              رابط برنامه‌نویسی
             </Link>
           </nav>
         </div>
@@ -93,7 +93,7 @@ export function BrowseNav({ hamburgerSlot }: Props) {
               href="/dashboard"
               onClick={() => trackBrowseNavigation('/dashboard', 'header_cta', 'dashboard')}
             >
-              Dashboard &rarr;
+              داشبورد ←
             </Link>
           </Button>
 
@@ -106,11 +106,11 @@ export function BrowseNav({ hamburgerSlot }: Props) {
               href={KOFI_URL}
               target="_blank"
               rel="noopener noreferrer"
-              title="Help cover hosting and data infrastructure"
-              aria-label="Support Pharos server costs on Ko-fi"
+              title="حمایت از هزینه سرور"
+              aria-label="حمایت از هزینه سرور"
             >
               <Heart size={12} fill="currentColor" strokeWidth={0} />
-              <span className="mono hidden text-[length:var(--text-label)] font-bold tracking-[0.04em] md:inline">SUPPORT</span>
+              <span className="hidden text-[length:var(--text-label)] font-bold tracking-[0.04em] md:inline">حمایت</span>
             </a>
           </Button>
 
@@ -121,7 +121,7 @@ export function BrowseNav({ hamburgerSlot }: Props) {
           >
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               <Github size={13} fill="currentColor" strokeWidth={0} />
-              <span className="mono text-[length:var(--text-label)] font-bold tracking-[0.04em] text-[var(--bg-app)]">STAR</span>
+              <span className="text-[length:var(--text-label)] font-bold tracking-[0.04em] text-[var(--bg-app)]">گیت‌هاب</span>
             </a>
           </Button>
         </div>

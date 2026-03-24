@@ -88,10 +88,10 @@ export function FeedContent() {
                 variant="ghost"
                 size="xs"
                 onClick={() => handleSelect(null)}
-                className="mono h-7 px-2 text-[length:var(--text-caption)] font-bold tracking-[0.06em]"
+                className="h-7 px-2 text-[length:var(--text-caption)] font-bold tracking-[0.04em]"
               >
-                <ArrowLeft size={12} />
-                BACK TO FEED
+                <ArrowLeft size={12} className="ml-1" />
+                بازگشت به فید
               </Button>
             </div>
             <EventDetail
@@ -113,17 +113,17 @@ export function FeedContent() {
                 variant="outline"
                 size="sm"
                 onClick={() => setFiltersOpen(p => !p)}
-                className={`text-[length:var(--text-label)] h-auto px-2.5 py-1 font-semibold tracking-wide transition-colors mono ${
+                className={`text-[length:var(--text-label)] h-auto px-2.5 py-1 font-semibold tracking-wide transition-colors ${
                   filtersOpen
                     ? 'border-[var(--blue)] bg-[var(--blue-dim)] text-[var(--blue-l)]'
                     : 'border-[var(--bd)] bg-[var(--bg-3)] text-[var(--t3)]'
                 }`}
               >
-                FILTERS
+                فیلترها
               </Button>
-              <span className="mono text-[length:var(--text-caption)] text-[var(--t4)]">{filtered.length} events</span>
-              <span className="mono text-[length:var(--text-caption)] text-[var(--t4)]">·</span>
-              <span className="mono text-[length:var(--text-caption)] text-[var(--t3)]">{showAllDays ? 'ALL DAYS' : `DAY ${currentDay}`}</span>
+              <span className="text-[length:var(--text-caption)] text-[var(--t4)]">{filtered.length} رویداد</span>
+              <span className="text-[length:var(--text-caption)] text-[var(--t4)]">·</span>
+              <span className="text-[length:var(--text-caption)] text-[var(--t3)]">{showAllDays ? 'همه روزها' : `روز ${currentDay}`}</span>
             </div>
 
             {/* Collapsible filter rail */}

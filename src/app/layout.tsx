@@ -12,31 +12,31 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: 'Conflicts.app',
+  applicationName: 'سامانه رصد گذشته',
   title: {
-    default: 'Conflicts.app - Live Geopolitical Intelligence Dashboard',
-    template: '%s | Conflicts.app',
+    default: 'سامانه رصد گذشته - داشبورد اطلاعات ژئوپلیتیک زنده',
+    template: '%s | سامانه رصد گذشته',
   },
-  description: 'Pharos is a live geopolitical intelligence dashboard for conflict tracking across events, actors, signals, briefs, and map-based analysis.',
+  description: 'سامانه رصد گذشته یک داشبورد اطلاعاتی متن‌باز برای ردیابی رویدادها، بازیگران، سیگنال‌ها، خلاصه‌ها و تحلیل نقشه است.',
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    siteName: 'Conflicts.app',
-    title: 'Conflicts.app - Live Geopolitical Intelligence Dashboard',
-    description: 'Pharos is a live geopolitical intelligence dashboard for conflict tracking across events, actors, signals, briefs, and map-based analysis.',
+    siteName: 'سامانه رصد گذشته',
+    title: 'سامانه رصد گذشته - داشبورد اطلاعات ژئوپلیتیک زنده',
+    description: 'سامانه رصد گذشته یک داشبورد اطلاعاتی متن‌باز برای ردیابی رویدادها، بازیگران، سیگنال‌ها، خلاصه‌ها و تحلیل نقشه است.',
     images: [
       {
         url: '/og-image-1200x630.jpg',
         width: 1200,
         height: 630,
-        alt: 'Conflicts.app live intelligence dashboard',
+        alt: 'داشبورد اطلاعاتی سامانه رصد گذشته',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Conflicts.app - Live Geopolitical Intelligence Dashboard',
-    description: 'Pharos is a live geopolitical intelligence dashboard for conflict tracking across events, actors, signals, briefs, and map-based analysis.',
+    title: 'سامانه رصد گذشته - داشبورد اطلاعات ژئوپلیتیک زنده',
+    description: 'سامانه رصد گذشته یک داشبورد اطلاعاتی متن‌باز برای ردیابی رویدادها، بازیگران، سیگنال‌ها، خلاصه‌ها و تحلیل نقشه است.',
     images: ['/og-image-1200x630.jpg'],
   },
   icons: {
@@ -53,13 +53,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="fa" dir="rtl">
+      <body className="font-sans">
         <CookieConsentProvider>
           <ReduxProvider>
             <QueryProvider>
               {children}
-              <Toaster theme="dark" position="bottom-right" />
+              <Toaster theme="dark" position="bottom-left" />
             </QueryProvider>
           </ReduxProvider>
         </CookieConsentProvider>

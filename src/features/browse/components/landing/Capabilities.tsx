@@ -1,43 +1,43 @@
 const CAPABILITIES = [
   {
-    title: 'Interactive conflict map',
+    title: 'نقشه تعاملی جنگ',
     description:
-      'Every airstrike, missile launch, and troop movement plotted on a map. Filter by day, severity, or actor. Built with DeckGL and MapLibre.',
+      'هر حمله هوایی، پرتاب موشک و حرکت نیرو روی نقشه ترسیم شده است. بر اساس روز، شدت یا بازیگر فیلتر کنید.',
   },
   {
-    title: 'Event timeline',
+    title: 'خط زمانی رویدادها',
     description:
-      'Airstrikes, diplomatic moves, field reports. Each event scored by severity with actors involved and source links. Browse by day or search across the full conflict.',
+      'حملات هوایی، اقدامات دیپلماتیک، گزارش‌های میدانی. هر رویداد بر اساس شدت با بازیگران درگیر و لینک منابع امتیازدهی شده.',
   },
   {
-    title: 'AI intelligence briefs',
+    title: 'خلاصه‌های اطلاعاتی هوش مصنوعی',
     description:
-      'An AI pipeline continuously processes incoming events and generates situation reports. Key developments, escalation risks, and scenario analysis updated throughout the day.',
+      'یک خط پردازش هوش مصنوعی به طور مداوم رویدادهای ورودی را پردازش کرده و گزارش وضعیت تولید می‌کند. تحولات کلیدی، ریسک‌های تشدید و تحلیل سناریو.',
   },
   {
-    title: 'Actor intelligence',
+    title: 'اطلاعات بازیگران',
     description:
-      'Profiles for every major faction. Iran, Israel, Hezbollah, Houthis, US CENTCOM, NATO, and more. Capabilities, alliances, recent actions, and current stance.',
+      'پروفایل برای هر جناح اصلی. ایران، اسرائیل، حزب‌الله، حوثی‌ها، فرماندهی مرکزی آمریکا، ناتو و بیشتر. توانمندی‌ها، اتحادها، اقدامات اخیر و موضع فعلی.',
   },
   {
-    title: 'OSINT signals',
+    title: 'سیگنال‌های متن‌باز',
     description:
-      'Curated posts from analysts, journalists, and official accounts on X. Scored by significance and grouped by day so you see what matters, not everything.',
+      'پست‌های منتخب از تحلیلگران، خبرنگاران و حساب‌های رسمی. بر اساس اهمیت امتیازدهی و بر اساس روز گروه‌بندی شده.',
   },
   {
-    title: 'RSS monitor',
+    title: 'مانیتور خبری',
     description:
-      '30 feeds from Reuters to Press TV. Western, Iranian, Israeli, Arab, Russian, and Chinese outlets. One place instead of 30 tabs.',
+      'بیش از ۳۰ فید از رویترز تا پرس‌تی‌وی. رسانه‌های غربی، ایرانی، اسرائیلی، عربی، روسی و چینی. یک مکان به جای ۳۰ تب.',
   },
   {
-    title: 'Escalation scoring',
+    title: 'امتیاز تشدید',
     description:
-      'AI calculates a daily escalation score from 0 to 100 based on event severity, frequency, and actor behavior. Currently at 96.',
+      'هوش مصنوعی امتیاز تشدید روزانه از ۰ تا ۱۰۰ را بر اساس شدت رویداد، فراوانی و رفتار بازیگر محاسبه می‌کند.',
   },
   {
-    title: 'Economic indicators',
+    title: 'شاخص‌های اقتصادی',
     description:
-      'Oil prices, currency rates, and market data tied to the conflict. Tracks sanctions impact and regional disruption.',
+      'قیمت نفت، نرخ ارز و داده‌های بازار مرتبط با جنگ. ردیابی تأثیر تحریم‌ها و اختلال منطقه‌ای.',
   },
 ] as const;
 
@@ -63,7 +63,7 @@ function CapabilityCard({
 export function Capabilities() {
   return (
     <section className="px-5 py-12 max-w-3xl mx-auto">
-      <h2 className="section-title mb-6">What you can track</h2>
+      <h2 className="section-title mb-6">قابلیت‌های ردیابی</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {CAPABILITIES.map((cap) => (

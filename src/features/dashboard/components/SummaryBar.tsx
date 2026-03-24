@@ -38,16 +38,16 @@ export function SummaryBar() {
   const endDateStr = latestDate ? fmtDate(latestDate) : fmtDate(conflict.startDate);
 
   const chips: { label: string; danger: boolean }[] = [
-    { label: 'KHAMENEI KILLED',           danger: true  },
-    { label: 'HORMUZ CLOSED',             danger: true  },
-    { label: `DAY ${day}`,                 danger: false },
+    { label: 'خامنه‌ای کشته شد',           danger: true  },
+    { label: 'هرمز بسته شد',              danger: true  },
+    { label: `روز ${day}`,                 danger: false },
   ];
 
   return (
     <div
       className={`flex items-center gap-1.5 shrink-0 overflow-x-auto touch-scroll hide-scrollbar bg-[var(--bg-app)] border-b border-[var(--bd)] ${isLandscapePhone ? 'h-8 safe-px' : 'h-9 px-4'}`}
     >
-      <span className="label shrink-0 text-[length:var(--text-tiny)] text-[var(--t4)]">KEY FACTS</span>
+      <span className="label shrink-0 text-[length:var(--text-tiny)] text-[var(--t4)]">نکات کلیدی</span>
       <div className="shrink-0 w-px h-3.5 bg-[var(--bd)]" />
       {chips.map(chip => (
         <div
@@ -60,8 +60,11 @@ export function SummaryBar() {
         </div>
       ))}
       <div className="shrink-0">
-        <span className="mono text-[length:var(--text-caption)] text-[var(--t4)]">
-          {fmtDate(conflict.startDate)} – {endDateStr} · OPERATIONS {conflict.status}
+        <span className="text-[length:var(--text-caption)] text-[var(--t4)]" dir="ltr">
+          {fmtDate(conflict.startDate)} – {endDateStr}
+        </span>
+        <span className="text-[length:var(--text-caption)] text-[var(--t4)]">
+          {' · عملیات '}{conflict.status === 'ONGOING' ? 'در جریان' : conflict.status}
         </span>
       </div>
     </div>

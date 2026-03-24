@@ -33,13 +33,13 @@ import { GITHUB_URL, KOFI_URL } from '@/data/external-links';
 import { SHOW_COOKIE_CONTROLS } from '@/shared/config/privacy';
 
 const NAV = [
-  { label: 'OVERVIEW',    href: '/dashboard'              },
-  { label: 'EVENTS',      href: '/dashboard/feed'         },
-  { label: 'ACTORS',      href: '/dashboard/actors'       },
-  { label: 'SIGNALS',     href: '/dashboard/signals'      },
-  { label: 'BRIEF',       href: '/dashboard/brief'        },
-  { label: 'MAP',         href: '/dashboard/map'          },
-  { label: 'DATA',        href: '/dashboard/data'          },
+  { label: 'نمای کلی',     href: '/dashboard'              },
+  { label: 'رویدادها',      href: '/dashboard/feed'         },
+  { label: 'بازیگران',      href: '/dashboard/actors'       },
+  { label: 'سیگنال‌ها',     href: '/dashboard/signals'      },
+  { label: 'خلاصه',        href: '/dashboard/brief'        },
+  { label: 'نقشه',         href: '/dashboard/map'          },
+  { label: 'داده‌ها',       href: '/dashboard/data'          },
 ];
 
 export function Header() {
@@ -70,7 +70,7 @@ export function Header() {
   const allDays = bootstrap?.days ?? [];
   const dayCount = allDays.length;
   const latestDay = allDays[allDays.length - 1] ?? '';
-  const latestLabel = `DAY ${dayCount}`;
+  const latestLabel = `روز ${dayCount}`;
 
   const latestDate = events && events.length > 0
     ? [...events].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())[0]?.timestamp
@@ -105,8 +105,8 @@ export function Header() {
             style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
           >
             <Link href="/dashboard" className="no-underline flex items-center gap-2 min-w-0">
-              <span className="mono text-xs font-bold text-[var(--t1)] tracking-[0.14em]">PHAROS</span>
-              <span className="mono text-[length:var(--text-tiny)] text-[var(--warning)] shrink-0">{latestLabel}</span>
+              <span className="text-xs font-bold text-[var(--t1)] tracking-[0.04em]">سامانه رصد</span>
+              <span className="text-[length:var(--text-tiny)] text-[var(--warning)] shrink-0">روز {dayCount}</span>
             </Link>
             <div className="flex items-center gap-2 min-w-0 shrink-0">
               <span className="mono text-[length:var(--text-tiny)] text-[var(--t4)] truncate">{displayDate} · UTC</span>
@@ -162,35 +162,35 @@ export function Header() {
           {/* ── Wordmark ── */}
           <Link
             href="/dashboard"
-            className="no-underline flex items-center gap-2 pr-4 pl-1 border-r border-[var(--bd)] shrink-0"
+            className="no-underline flex items-center gap-2 pl-4 pr-1 border-l border-[var(--bd)] shrink-0"
             style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
           >
-            <span className="mono text-[length:var(--text-body)] font-bold text-[var(--t1)] tracking-[0.18em]">
-              PHAROS
+            <span className="text-[length:var(--text-body)] font-bold text-[var(--t1)] tracking-[0.04em]">
+              سامانه رصد گذشته
             </span>
 
             {/* Thin accent rule */}
             <div className="w-px h-4 bg-[var(--bd)]" />
 
-            <span className="mono text-[length:var(--text-caption)] font-bold text-[var(--t4)] tracking-[0.08em]">
-              EPIC FURY
+            <span className="text-[length:var(--text-caption)] font-bold text-[var(--t4)] tracking-[0.04em]">
+              خشم حماسی
             </span>
 
             {/* ONGOING badge */}
             <div
               className="px-[7px] py-0.5 bg-[var(--danger-dim)] border border-[var(--danger-bd)] rounded-sm"
             >
-              <span className="text-[length:var(--text-tiny)] font-bold text-[var(--danger)] tracking-[0.08em] uppercase">
-                {bootstrap?.status ?? 'ONGOING'}
+              <span className="text-[length:var(--text-tiny)] font-bold text-[var(--danger)] tracking-[0.04em]">
+                {bootstrap?.status === 'ONGOING' ? 'در جریان' : bootstrap?.status ?? 'در جریان'}
               </span>
             </div>
 
             {/* Day indicator */}
             <div className="w-px h-4 bg-[var(--bd)]" />
-            <span className="mono text-[length:var(--text-caption)] font-bold text-[var(--warning)] tracking-[0.06em]">
+            <span className="text-[length:var(--text-caption)] font-bold text-[var(--warning)] tracking-[0.04em]">
               {latestLabel}
             </span>
-            <span className="mono text-[length:var(--text-tiny)] text-[var(--t4)] tracking-[0.04em]">
+            <span className="text-[length:var(--text-tiny)] text-[var(--t4)] tracking-[0.04em]">
               {latestDay}
             </span>
           </Link>
@@ -217,21 +217,21 @@ export function Header() {
             <MoreDropdown layoutMode={layoutMode} pathname={path} />
           </nav>
 
-          {/* ── Right side ── */}
+          {/* ── Left side (RTL) ── */}
           <div
-            className="hidden lg:flex items-center gap-3.5 px-[18px] border-l border-[var(--bd)] shrink-0"
+            className="hidden lg:flex items-center gap-3.5 px-[18px] border-r border-[var(--bd)] shrink-0"
             style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
           >
             {/* LIVE indicator */}
             <div className="flex items-center gap-[5px]">
               <div className="dot dot-live" />
-              <span className="mono text-[length:var(--text-label)] font-bold text-[var(--danger)] tracking-[0.06em]">
-                LIVE
+              <span className="text-[length:var(--text-label)] font-bold text-[var(--danger)] tracking-[0.04em]">
+                زنده
               </span>
             </div>
 
             {/* UTC clock */}
-            <span className="mono text-[length:var(--text-label)] text-[var(--t4)] tracking-[0.02em]">
+            <span className="text-[length:var(--text-label)] text-[var(--t4)] tracking-[0.02em]" dir="ltr">
               {displayDate} · UTC
             </span>
 
@@ -244,10 +244,10 @@ export function Header() {
                 href={KOFI_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Help cover hosting and data infrastructure"
+                title="حمایت از هزینه سرور"
               >
                 <Heart size={12} fill="currentColor" strokeWidth={0} />
-                <span className="mono text-[length:var(--text-label)] font-bold tracking-[0.04em]">SUPPORT SERVER COSTS</span>
+                <span className="text-[length:var(--text-label)] font-bold tracking-[0.04em]">حمایت از سرور</span>
               </a>
             </Button>
 
@@ -258,7 +258,7 @@ export function Header() {
             >
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                 <Github size={13} fill="currentColor" strokeWidth={0} />
-                <span className="mono text-[length:var(--text-label)] font-bold tracking-[0.04em] text-[var(--bg-app)]">STAR</span>
+                <span className="text-[length:var(--text-label)] font-bold tracking-[0.04em] text-[var(--bg-app)]">گیت‌هاب</span>
               </a>
             </Button>
           </div>
@@ -300,27 +300,27 @@ function MoreDropdown({
         className="bg-[var(--bg-1)] border-[var(--bd)] text-[var(--t1)] [--accent:var(--bg-3)] [--accent-foreground:var(--t1)]"
       >
         <DropdownMenuItem asChild>
-          <Link href="/browse" className="no-underline" onClick={() => trackMoreNavigation('/browse')}>Browse</Link>
+          <Link href="/browse" className="no-underline" onClick={() => trackMoreNavigation('/browse')}>مرور</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/browse/api/reference" className="no-underline" onClick={() => trackMoreNavigation('/browse/api/reference')}>API</Link>
+          <Link href="/browse/api/reference" className="no-underline" onClick={() => trackMoreNavigation('/browse/api/reference')}>رابط برنامه‌نویسی</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/dashboard/settings" className="no-underline" onClick={() => trackMoreNavigation('/dashboard/settings')}>Settings</Link>
+          <Link href="/dashboard/settings" className="no-underline" onClick={() => trackMoreNavigation('/dashboard/settings')}>تنظیمات</Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator className="bg-[var(--bd)]" />
         <DropdownMenuItem asChild>
-          <Link href="/privacy" className="no-underline">Privacy</Link>
+          <Link href="/privacy" className="no-underline">حریم خصوصی</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/cookies" className="no-underline">Cookies</Link>
+          <Link href="/cookies" className="no-underline">کوکی‌ها</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/terms" className="no-underline">Terms</Link>
+          <Link href="/terms" className="no-underline">شرایط</Link>
         </DropdownMenuItem>
         {SHOW_COOKIE_CONTROLS ? (
           <DropdownMenuItem onClick={openPreferences}>
-            Cookie settings
+            تنظیمات کوکی
           </DropdownMenuItem>
         ) : null}
       </DropdownMenuContent>

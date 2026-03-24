@@ -34,14 +34,14 @@ export function AppearanceSettingsCard() {
   return (
     <Card className="border-[var(--bd)] bg-[var(--bg-1)] py-0 shadow-none">
       <CardHeader className="border-b border-[var(--bd)] px-5 py-4">
-        <CardTitle className="text-[var(--t1)]">Appearance</CardTitle>
+        <CardTitle className="text-[var(--t1)]">ظاهر</CardTitle>
         <CardDescription className="text-[var(--t3)]">
-          Scale shared UI typography across the dashboard for a more compact or more readable experience. Coverage is expanding across screens.
+          مقیاس تایپوگرافی رابط کاربری در داشبورد را برای تجربه فشرده‌تر یا خواناتر تنظیم کنید.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4 px-5 py-5">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--t4)]">UI scale</span>
+          <span className="text-xs font-semibold tracking-[0.04em] text-[var(--t4)]">مقیاس رابط کاربری</span>
           <Select
             value={prefs.uiScale}
             disabled={!canPersistPreferences}
@@ -51,16 +51,16 @@ export function AppearanceSettingsCard() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="border-[var(--bd)] bg-[var(--bg-1)] text-[var(--t1)]">
-              <SelectItem className="focus:bg-[var(--bg-3)] focus:text-[var(--t1)]" value="compact">Compact</SelectItem>
-              <SelectItem className="focus:bg-[var(--bg-3)] focus:text-[var(--t1)]" value="default">Default</SelectItem>
-              <SelectItem className="focus:bg-[var(--bg-3)] focus:text-[var(--t1)]" value="large">Large</SelectItem>
+              <SelectItem className="focus:bg-[var(--bg-3)] focus:text-[var(--t1)]" value="compact">فشرده</SelectItem>
+              <SelectItem className="focus:bg-[var(--bg-3)] focus:text-[var(--t1)]" value="default">پیش‌فرض</SelectItem>
+              <SelectItem className="focus:bg-[var(--bg-3)] focus:text-[var(--t1)]" value="large">بزرگ</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <p className="text-xs text-[var(--t4)]">
-          Changes the size of labels, captions, and body text across dashboard panels.
-          {!canPersistPreferences ? ' Preference storage is currently unavailable, so changes are disabled.' : ''}
+          اندازه برچسب‌ها، زیرنویس‌ها و متن در پنل‌های داشبورد را تغییر می‌دهد.
+          {!canPersistPreferences ? ' ذخیره‌سازی ترجیحات در حال حاضر در دسترس نیست.' : ''}
         </p>
       </CardContent>
     </Card>

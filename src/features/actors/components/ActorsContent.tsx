@@ -68,10 +68,10 @@ export function ActorsContent() {
                 variant="ghost"
                 size="xs"
                 onClick={() => handleSelect(null)}
-                className="mono h-7 px-2 text-[length:var(--text-caption)] font-bold tracking-[0.06em]"
+                className="h-7 px-2 text-[length:var(--text-caption)] font-bold tracking-[0.04em]"
               >
-                <ArrowLeft size={12} />
-                BACK
+                <ArrowLeft size={12} className="ml-1" />
+                بازگشت
               </Button>
               <div className="overflow-x-auto touch-scroll hide-scrollbar">
                 <DaySelector currentDay={currentDay} onDayChange={setDay} />

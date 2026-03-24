@@ -152,8 +152,8 @@ export function SignalsContent() {
       >
         {/* Header */}
         <div className={`panel-header shrink-0 ${usePageScroll ? 'h-8 min-h-8 safe-px' : ''}`}>
-          <span className="section-title">Field Signals — Operation Epic Fury</span>
-          <span className="label ml-auto text-[var(--t4)]">PHAROS-CURATED</span>
+          <span className="section-title">سیگنال‌های میدانی — عملیات خشم حماسی</span>
+          <span className="label mr-auto text-[var(--t4)]">گردآوری شده</span>
         </div>
 
         {/* Compact filter bar */}
@@ -162,21 +162,21 @@ export function SignalsContent() {
             variant="outline"
             size="sm"
             onClick={() => setFiltersOpen(p => !p)}
-            className={`text-[length:var(--text-label)] h-auto px-2.5 py-1 font-semibold tracking-wide transition-colors mono ${
+            className={`text-[length:var(--text-label)] h-auto px-2.5 py-1 font-semibold tracking-wide transition-colors ${
               filtersOpen
                 ? 'border-[var(--blue)] bg-[var(--blue-dim)] text-[var(--blue-l)]'
                 : 'border-[var(--bd)] bg-[var(--bg-3)] text-[var(--t3)]'
             }`}
           >
-            FILTERS
+            فیلترها
           </Button>
-          <span className="mono text-[length:var(--text-caption)] text-[var(--t4)]">{filtered.length} / {allPosts?.length ?? 0} signals</span>
-          <span className="mono text-[length:var(--text-caption)] text-[var(--t4)]">·</span>
-          <span className="mono text-[length:var(--text-caption)] text-[var(--t3)]">{showAll ? 'ALL DAYS' : currentDay}</span>
+          <span className="text-[length:var(--text-caption)] text-[var(--t4)]">{filtered.length} / {allPosts?.length ?? 0} سیگنال</span>
+          <span className="text-[length:var(--text-caption)] text-[var(--t4)]">·</span>
+          <span className="text-[length:var(--text-caption)] text-[var(--t3)]">{showAll ? 'همه روزها' : currentDay}</span>
           {lastUpdated && (
             <>
-              <span className="mono text-[length:var(--text-caption)] text-[var(--t4)]">·</span>
-              <span className="mono text-[length:var(--text-caption)] text-[var(--t3)]">UPDATED {lastUpdated}</span>
+              <span className="text-[length:var(--text-caption)] text-[var(--t4)]">·</span>
+              <span className="text-[length:var(--text-caption)] text-[var(--t3)]">به‌روزرسانی {lastUpdated}</span>
             </>
           )}
         </div>
@@ -207,8 +207,8 @@ export function SignalsContent() {
         <ResizableHandle />
         <ResizablePanel id="content" defaultSize="78%" minSize="50%" className="flex flex-col overflow-hidden min-w-0">
           <div className="panel-header">
-            <span className="section-title">Field Signals — Operation Epic Fury</span>
-            <span className="label ml-auto text-[var(--t4)]">PHAROS-CURATED</span>
+            <span className="section-title">سیگنال‌های میدانی — عملیات خشم حماسی</span>
+            <span className="label mr-auto text-[var(--t4)]">گردآوری شده</span>
           </div>
           <ScrollArea className="flex-1 min-w-0">
             <div className="px-4 py-3 min-w-0">
